@@ -65,9 +65,10 @@ Sub-rules:
   link, a password reset) is throttled per recipient. Unthrottled,
   anyone floods a mailbox and spends the sender's quota and reputation.
 (id: `phx-unthrottled-mail`; severity: important; source: this standard)
-  Sub-rule: the response, or its timing (mail sent inside the request
-  only when the account exists), tells whether an address has an account
-  (id: `phx-unthrottled-mail.reveals-account`; severity: important).
+- Such an action answers the same whether or not the account exists,
+  timing included: mail sent inside the request only for a known
+  address tells which addresses have accounts.
+(id: `phx-account-enumeration`; severity: important; source: this standard)
 
 ## htmx requests
 

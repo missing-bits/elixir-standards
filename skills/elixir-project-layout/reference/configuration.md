@@ -23,11 +23,14 @@ Part of the `elixir-project-layout` skill. Cite rules in review findings as
   Local credentials in `dev.exs` and `test.exs`, as the Phoenix
   generator writes them, are not secrets.
   (id: `layout-runtime-secrets`; severity: critical; kind: defect; source: `Mix.Tasks.Release` — "Build-time configuration")
-  Sub-rule: `runtime.exs` checks a secret only for presence. An empty
-  value passes `fetch_env!/1` (a compose file's `VAR=${VAR}` yields one
-  when the host variable is unset), and so does one too short, so a bad
-  deploy fails on the first request instead of at boot
-  (id: `layout-runtime-secrets.unvalidated`; severity: minor).
+
+  Sub-rules:
+  - `runtime.exs` checks a secret only for presence. An empty value
+    passes `fetch_env!/1` (a compose file's `VAR=${VAR}` yields one
+    when the host variable is unset), and so does one too short, so a
+    bad deploy fails on the first request instead of at boot
+    (id: `layout-runtime-secrets.unvalidated`; severity: minor)
+
   Test the production block without a release:
   `Config.Reader.read!("config/runtime.exs", env: :prod)` in an
   `async: false` test that sets and restores the variables.
