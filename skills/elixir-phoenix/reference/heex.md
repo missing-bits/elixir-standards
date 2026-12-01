@@ -27,8 +27,8 @@ submit is data nobody can edit, or an account that cannot log in.
 (id: `phx-form-constraints`; severity: minor; source: HTML standard — "Constraint validation"; the same-rule requirement is this standard)
 
 Sub-rules:
-- the mismatch is on a login identifier or another value the user must
-  type again (id: `phx-form-constraints.identifier`; severity: important)
+- the mismatch is on a field the user fills that holds a login
+  identifier or another value they must type again (id: `phx-form-constraints.identifier`; severity: important)
 - a control the user does not fill (display-only, a password-manager
   hint) carries a constrained type. The `hidden` attribute does not
   exempt it; only `type="hidden"`, `disabled` and `readonly` do. An

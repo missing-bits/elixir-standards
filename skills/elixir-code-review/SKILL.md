@@ -18,8 +18,8 @@ them in the report's Summary as out of scope.
 
 A caller that cannot write files, or that reports in its own format,
 may use this skill as a rule list and checklist only: it runs steps 1–3,
-skips steps 4–5 and the Report contract, and treats the tag severities
-as guidance.
+skips steps 4–5 and the Report contract. The tag severities still
+bind: a caller never regrades a rule.
 
 1. Determine the scope: the current diff by default, or the files named
    by the caller.
