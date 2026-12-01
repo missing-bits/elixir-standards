@@ -1,0 +1,8 @@
+{
+  "name": "elixir-standards-dev",
+  "owner": { "name": "Missing Bits" },
+  "description": "Development marketplace for the elixir-standards plugin",
+  "plugins": [
+    { "name": "elixir-standards", "source": "./", "description": "Elixir coding standards for the Mix + ExUnit + Ecto + Phoenix toolchain" }
+  ]
+}
