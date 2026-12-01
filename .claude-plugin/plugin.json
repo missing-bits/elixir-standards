@@ -1,7 +1,7 @@
 {
   "name": "elixir-standards",
   "description": "Elixir coding standards for the Mix + ExUnit + Ecto + Phoenix toolchain",
-  "version": "0.1.0-dev.1.initial",
+  "version": "0.1.0-dev.2.phoenix-liveview",
   "author": { "name": "Missing Bits (Jacek Nakonieczny)" },
   "license": "MIT",
   "keywords": ["elixir", "standards", "otp", "mix", "exunit", "ecto", "phoenix", "review"]

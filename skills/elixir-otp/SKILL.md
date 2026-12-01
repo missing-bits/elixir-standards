@@ -83,15 +83,8 @@ testing processes to elixir-testing. Example: [reference/genserver.ex](reference
 
 ## Naming dynamic processes
 
-- Per-entity processes are named `{:via, Registry, {MyApp.Registry,
-  key}}` on a `keys: :unique` registry, keyed by a string or integer.
-  Dead processes drop out; a duplicate start returns
-  `{:error, {:already_started, pid}}`, which the caller handles.
-(id: `otp-registry-names`; severity: important; source: `Registry` — "Using in :via"; Elixir guides — "Code-related anti-patterns" (Dynamic atom creation))
-
-Sub-rules:
-- a process name built with `String.to_atom/1` from runtime input (id:
-  `otp-registry-names.dynamic-atom`; severity: critical; kind: defect)
+Applies when processes are started on demand and looked up by key. Rules `otp-registry-names`, `otp-registry-names.dynamic-atom`:
+[reference/registry.md](reference/registry.md).
 
 ## Periodic work
 

@@ -1,6 +1,6 @@
 ---
 name: elixir-plan-review
-description: Plan-review checklist for Elixir — toolchain versions, mix.lock, compile-time vs runtime config, process ownership, Ecto migrations and adapters, releases, ExUnit coverage, the Phoenix web layer; invoked by the plan-adversary agent.
+description: Plan-review checklist for Elixir — toolchain versions, mix.lock, compile-time vs runtime config, process ownership, Ecto migrations and adapters, releases, ExUnit coverage, the Phoenix web layer, LiveView; invoked by the plan-adversary agent.
 ---
 
 # Elixir plan-review checklist
@@ -71,17 +71,8 @@ Severities noted per dimension bind — do not re-grade them.
   `mix test --cover` without `test_coverage: [summary: [threshold: N]]`
   in `mix.exs` → Minor: Mix then enforces its default 90% gate.
 
-## 8. Phoenix web layer
+## 8–9. Phoenix web layer and LiveView
 
-Applies when the plan touches the router, controllers, templates or
-plugs (elixir-phoenix).
-
-- A new or changed endpoint without a ConnCase test (file plus test
-  name) → Important.
-- A state-changing action called through htmx without a plan for the
-  CSRF token and the success response (`HX-Redirect` or a fragment) →
-  Important.
-- A controller or template reaching `Repo`, `Ecto.Query` or another
-  context's schemas → Important.
-- A new route without its pipeline and authentication named →
-  Important.
+When the plan touches the router, controllers, templates, plugs or a
+LiveView, also walk dimensions 8 and 9 in
+[reference/web-layer.md](reference/web-layer.md).

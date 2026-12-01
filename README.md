@@ -16,6 +16,7 @@ standard" for a house decision.
 | `elixir-testing` | ExUnit structure, async tests, setup, tags, Mox, coverage of the change |
 | `elixir-ecto` | schemas, changesets, migrations, transactions, the SQL sandbox, adapter portability |
 | `elixir-phoenix` | router and pipelines, controllers, htmx requests, HEEx and components, contexts, ConnCase tests |
+| `elixir-phoenix-liveview` | LiveView lifecycle, authorization, live navigation, forms, state across reconnects, LiveViewTest; for projects that use `phoenix_live_view` |
 
 ## Review stack
 
