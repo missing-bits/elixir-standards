@@ -70,10 +70,11 @@ running Elixir. The pinned OTP is also the ERTS a release ships.
 - Secrets (keys, passwords, database URLs) are read only in
   `runtime.exs`, with `System.fetch_env!/1`. A secret read in a
   build-time file is written into the release's `sys.config`, and it
-  ships with the artifact. `runtime.exs` also rejects a secret that is
-  too short, raising a message that says how to generate one, so a bad
-  deploy fails at boot.
+  ships with the artifact.
   (id: `layout-runtime-secrets`; severity: critical; kind: defect; source: `Mix.Tasks.Release` — "Build-time configuration")
+  Sub-rule: `runtime.exs` checks a secret only for presence, not for
+  length, so a bad deploy fails on the first request instead of at boot
+  (id: `layout-runtime-secrets.unvalidated`; severity: minor).
 - Read configuration at run time with `Application.fetch_env!/2` or
   `get_env/3`, inside functions. Use `Application.compile_env/3` only
   when the value must shape compilation. A release compares each

@@ -72,7 +72,11 @@ Sub-rules:
   `@moduledoc false`. Public functions have a `@doc`, and examples are
   written as `iex>` doctests so they are checked. Comments explain the
   why for readers of the source; docs are the caller's contract.
-(id: `style-docs`; severity: minor; source: Elixir docs — "Writing documentation")
+  Framework plumbing is exempt, as in Credo's `ModuleDoc` default:
+  modules named `*Controller`, `*HTML`, `*JSON`, `*Live`, `*Socket`,
+  `Endpoint`, `Router`, `Repo`, `Telemetry`, `Layouts`, `Mailer`, the
+  generated `*Web` module, and `.exs` files.
+(id: `style-docs`; severity: minor; source: Elixir docs — "Writing documentation"; `Credo.Check.Readability.ModuleDoc` defaults)
 - Public functions of contexts and library modules carry `@spec`;
   shared data shapes get `@type` with `@typedoc`. Callbacks marked
   `@impl` and controller actions need none. The compiler never reads
