@@ -55,6 +55,12 @@ Sub-rules:
   `action_fallback` only when several actions share the same error
   translation.
 (id: `phx-thin-controllers`; severity: important; source: Phoenix guides — "Controllers", "Contexts")
+- A param used outside a changeset (passed to a context function,
+  interpolated) is matched for its shape in the action head:
+  `%{"email" => email}) when is_binary(email)`. Phoenix answers a failed
+  head match with 400. Unchecked, `email[]=x` reaches a string function
+  as a list and the response is a 500.
+(id: `phx-param-shape`; severity: minor; source: `Phoenix.ActionClauseError`)
 
 ## htmx requests
 
@@ -75,20 +81,12 @@ Sub-rules:
 - user-controlled data rendered through `raw/1` or `{:safe, _}` (id:
   `phx-heex.raw-user-data`; severity: critical; kind: defect)
 
-## Generator scaffolding
+## Generator output
 
-Delete generator output written for a stack the project does not
-have: components styled for a CSS framework the project lacks, the
-`live_view`/`channel` helpers in the `*Web` module of an app without
-LiveView or channels. Scaffolding that is reachable but broken (a
-flash component styled for another framework) is rewritten, not kept.
-Other unused generated code (a telemetry metric, a layout attribute)
-is not a finding under this rule.
-(id: `phx-unused-scaffolding`; severity: minor; source: this standard)
-
-Sub-rules:
-- reachable scaffolding that renders broken in the project's stack
-  (id: `phx-unused-scaffolding.broken`; severity: important)
+Generated code meets the standard like any other; which scaffolding to
+delete and which to keep. Rules `phx-unused-scaffolding`,
+`phx-unused-scaffolding.broken`:
+[reference/generators.md](reference/generators.md).
 
 ## Tests
 
