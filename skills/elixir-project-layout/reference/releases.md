@@ -24,3 +24,16 @@ Part of the `elixir-project-layout` skill. Cite rules in review findings as
     reads come from the service's own environment. Re-run `install`
     after a `RELEASE_*` value changes.
   (id: `layout-release-windows`; severity: important; source: `Mix.Tasks.Release` — "Services mode (Windows)", "vm.args and env.sh (env.bat)"; service environment read from the generated `bin/<name>.bat`)
+- A custom release command is a function run with
+  `bin/<name> eval "MyApp.Release.task()"`. `eval` loads the
+  application without starting it, so the function starts what it needs
+  itself (`Application.ensure_all_started/1`, or the Repo as
+  `Ecto.Migrator.with_repo/2` does). A wrapper script passes its
+  argument through an environment variable the function reads, never
+  interpolated into the evaluated source.
+  (id: `layout-release-eval`; severity: important; source: `Mix.Tasks.Release` — "One-off commands (eval and rpc)"; the argument rule is this standard)
+
+  Sub-rules:
+  - a script argument interpolated into the `eval` source. The caller
+    runs arbitrary Elixir in the release
+    (id: `layout-release-eval.interpolated-arg`; severity: critical; kind: hardening)

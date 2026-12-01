@@ -13,8 +13,8 @@ Severities noted per dimension bind — do not re-grade them.
 
 - The plan names the Elixir and OTP versions it targets, consistent
   with the project's version pins (`mise.toml` or `.tool-versions`) and
-  the `elixir:` requirement in `mix.exs`. Unstated or conflicting
-  versions → Important.
+  the `elixir:` requirement in `mix.exs`. Unstated versions, or a
+  requirement that excludes the pinned Elixir → Important.
 
 ## 2. Dependencies and mix.lock
 
@@ -44,6 +44,9 @@ Severities noted per dimension bind — do not re-grade them.
 - A migration that cannot roll back (no `down/0` for an irreversible
   `change/0`), or an edit to an already-applied migration → Important.
 - Data migration mixed into a schema migration → Important.
+- A `mix ecto.drop`, `ecto.reset` or `ecto.migrate` in a plan's check
+  that takes its database from a variable `export`ed on an earlier line
+  (an agent's shell does not keep it) → Critical.
 - When the project supports two adapters, SQL or migration operations
   one adapter does not support, or no task running the test suite
   against both → Important.
