@@ -77,7 +77,7 @@ Sub-rules:
   `Endpoint`, `Router`, `Repo`, `Telemetry`, `Layouts`, `Mailer`, the
   generated `*Web` module, and `.exs` files.
 (id: `style-docs`; severity: minor; source: Elixir docs — "Writing documentation"; `Credo.Check.Readability.ModuleDoc` defaults)
-- Public functions of contexts and library modules carry `@spec`;
+- Public functions of every module outside the web layer carry `@spec`;
   shared data shapes get `@type` with `@typedoc`. Callbacks marked
   `@impl` and controller actions need none. The compiler never reads
   typespecs, so a wrong `@spec` goes unreported. Only Dialyzer checks

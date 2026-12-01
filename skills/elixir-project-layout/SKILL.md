@@ -43,9 +43,12 @@ to elixir-phoenix.
 ## Toolchain versions
 
 When the project uses mise, `mise.toml` pins exact Elixir and Erlang
-versions, and the `elixir:` requirement in `mix.exs` accepts the pinned
-Elixir. Mix refuses to run a project whose requirement excludes the
-running Elixir. The pinned OTP is also the ERTS a release ships.
+versions as a matching pair (`elixir = "1.20.5-otp-29"` with
+`erlang = "29.1.1"`), each with a comment giving its reason. The
+`elixir:` requirement in `mix.exs` accepts the pinned Elixir: Mix
+refuses to run a project whose requirement excludes the running one.
+The pinned OTP is also the ERTS a release ships. Other tools in
+`mise.toml` are outside this rule.
 (id: `layout-toolchain-pin`; severity: important; source: `Mix.Tasks.Release` — ":include_erts"; the mise pin is this standard)
 
 ## Quality gate
@@ -68,6 +71,8 @@ running Elixir. The pinned OTP is also the ERTS a release ships.
   Per-deployment values go in `runtime.exs`, which starts with
   `import Config`, never calls `import_config`, and never touches `Mix`
   (use `config_env()`). Example: [reference/runtime.exs](reference/runtime.exs).
+  The generator's unconditional `PORT` read in `runtime.exs` is fine,
+  though it overrides the port in `test.exs`.
   (id: `layout-config-split`; severity: important; source: `Config`; `Mix.Tasks.Release` — "Runtime configuration")
 
   Sub-rules:
