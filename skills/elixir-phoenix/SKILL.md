@@ -74,6 +74,19 @@ Sub-rules:
 - user-controlled data rendered through `raw/1` or `{:safe, _}` (id:
   `phx-heex.raw-user-data`; severity: critical; kind: defect)
 
+## Generator scaffolding
+
+Delete what the generator emitted and the project does not use:
+components styled for a CSS framework the project lacks, the
+`live_view`/`channel` helpers in the `*Web` module of an app without
+LiveView or channels. Scaffolding that is reachable but broken (a
+flash component styled for another framework) is rewritten, not kept.
+(id: `phx-unused-scaffolding`; severity: minor; source: this standard)
+
+Sub-rules:
+- reachable scaffolding that renders broken in the project's stack
+  (id: `phx-unused-scaffolding.broken`; severity: important)
+
 ## Tests
 
 - Every new or changed action has a `ConnCase` test that asserts the

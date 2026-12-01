@@ -19,8 +19,9 @@ elixir-otp. Examples: [reference/poller_test.exs](reference/poller_test.exs),
 - Every test file ends in `_test.exs`. A file named otherwise, such as
   `poller_tests.exs`, gets a warning and its tests never run. (id:
   `test-file-suffix`; severity: important; source: `mix test` — `:test_load_filters`, `:test_pattern`)
-- One `describe "fun/arity"` per public function, or per behaviour
-  for a process. Test names state the behaviour
+- A file testing more than one function or behaviour groups its tests:
+  one `describe "fun/arity"` per public function, or per behaviour for
+  a process. Test names state the behaviour
   (`"returns an error for an unknown id"`), not the call. `describe`
   blocks do not nest. For shared preparation, use named setups
   (`setup [:start_poller, :subscribe]`). (id: `test-describe`;
