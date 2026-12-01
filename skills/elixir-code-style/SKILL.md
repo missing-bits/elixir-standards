@@ -38,6 +38,10 @@ Sub-rules:
   instead of flowing on as `nil`. Use `map.key` for required keys and
   `map[:key]` only for optional ones.
 (id: `style-assertive-match`; severity: important; source: Elixir docs — "Code-related anti-patterns": non-assertive pattern matching, non-assertive map access)
+- A regex that validates a whole value is anchored with `\A` and `\z`.
+  `$` also matches before a final line break: `~r/^a@b$/` accepts
+  `"a@b\n"`, and the line break is stored with the value.
+(id: `style-regex-anchors`; severity: important; source: `Regex` — "Modifiers"; checked on Elixir 1.20)
 - **Pipes for transformations.** Start a pipe with a value, not a
   call, and use it for two or more steps. Write parentheses on every
   piped call. Pipe into an anonymous function with `then/2`, not

@@ -61,25 +61,25 @@ Sub-rules:
   head match with 400. Unchecked, `email[]=x` reaches a string function
   as a list and the response is a 500.
 (id: `phx-param-shape`; severity: minor; source: `Phoenix.ActionClauseError`)
+- An action that needs no login and sends mail per request (a login
+  link, a password reset) is throttled per recipient. Unthrottled,
+  anyone floods a mailbox and spends the sender's quota and reputation.
+(id: `phx-unthrottled-mail`; severity: important; source: this standard)
+  Sub-rule: the response, or its timing (mail sent inside the request
+  only when the account exists), tells whether an address has an account
+  (id: `phx-unthrottled-mail.reveals-account`; severity: important).
 
 ## htmx requests
 
 Applies when the front end uses htmx. Rules `phx-htmx`, `phx-htmx.csrf`:
 [reference/htmx.md](reference/htmx.md).
 
-## HEEx and components
+## HEEx, components and forms
 
-- Never pass user-controlled data to `raw/1` or `{:safe, _}`. HEEx
-  escapes by default, so keep it that way.
-- Reusable markup is a function component with `attr`/`slot`
-  declarations. Copy-pasted markup blocks are not.
-- Wrap UI strings in `gettext` only when the project has a Gettext
-  backend. A single-locale app writes plain text.
-(id: `phx-heex`; severity: minor; source: `Phoenix.Component`, `Phoenix.HTML` — "raw/1")
-
-Sub-rules:
-- user-controlled data rendered through `raw/1` or `{:safe, _}` (id:
-  `phx-heex.raw-user-data`; severity: critical; kind: defect)
+Escaping, function components, gettext, and browser constraints that
+match the changeset. Rules `phx-heex`, `phx-heex.raw-user-data`,
+`phx-form-constraints` and its sub-rules:
+[reference/heex.md](reference/heex.md).
 
 ## Generator output
 

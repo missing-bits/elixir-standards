@@ -87,7 +87,7 @@ Applies when a test replaces a boundary the code does not own. Rules `test-mox-b
 A module whose docs carry `iex>` examples has `doctest MyModule` in its
 own test file, so the examples fail when they go stale. Examples with
 side effects are not doctests, because doctests capture no output and
-run in no sandbox. (id: `test-doctest`; severity: minor; source: ExUnit.DocTest — "When not to use doctest")
+run in no sandbox: write them as plain code blocks, without `iex>`. (id: `test-doctest`; severity: minor; source: ExUnit.DocTest — "When not to use doctest")
 
 ## Coverage
 

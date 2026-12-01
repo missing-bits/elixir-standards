@@ -15,7 +15,7 @@ standard" for a house decision.
 | `elixir-otp` | when to use a process, supervision, GenServer, Task, Registry |
 | `elixir-testing` | ExUnit structure, async tests, setup, tags, Mox, coverage of the change |
 | `elixir-ecto` | schemas, changesets, migrations, transactions, the SQL sandbox, adapter portability |
-| `elixir-phoenix` | router and pipelines, controllers, htmx requests, HEEx and components, contexts, ConnCase tests |
+| `elixir-phoenix` | router and pipelines, controllers, htmx requests, HEEx, components and forms, contexts, ConnCase tests |
 | `elixir-phoenix-liveview` | LiveView lifecycle, authorization, live navigation, forms, state across reconnects, LiveViewTest; for projects that use `phoenix_live_view` |
 
 ## Review stack
