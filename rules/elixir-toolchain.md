@@ -25,5 +25,6 @@ matching one before working: `elixir-code-style` (idioms, typespecs,
 formatter, Credo), `elixir-project-layout` (Mix structure, deps,
 config, releases), `elixir-otp` (processes, supervision),
 `elixir-testing` (ExUnit), `elixir-ecto` (schemas, changesets,
-migrations, Repo), `elixir-phoenix` (web layer). When they are not
+migrations, Repo), `elixir-phoenix` (web layer),
+`elixir-phoenix-liveview` (LiveView). When they are not
 available, the toolchain facts above still bind.
