@@ -12,7 +12,7 @@ This project follows the elixir-standards toolchain:
 - **Mix** builds, tests and releases. `mix.lock` is committed and
   changes in the same commit as `mix.exs`.
 - **`mix format`** is the formatter; `.formatter.exs` is committed and
-  CI runs `mix format --check-formatted`.
+  the gate runs `mix format --check-formatted`.
 - **Credo** lints: `mix credo`.
 - **ExUnit** runs the tests: `mix test`.
 - **`mix precommit`**, when the project defines the alias, is the gate

@@ -87,8 +87,10 @@ Sub-rules:
 - `test_helper.exs` sets `Sandbox.mode(Repo, :manual)`; `DataCase` calls
   `Sandbox.start_owner!(Repo, shared: not tags[:async])` and stops it in
   `on_exit`. Processes a test starts get `Sandbox.allow/3`.
-- On SQLite, DB tests are never `async: true`: one writer at a time, so a
-  concurrent test fails with `Database busy` after `:busy_timeout`.
+- On SQLite, a module using `DataCase` or `ConnCase` is never
+  `async: true`, whether or not its tests run a query: one writer at a
+  time, so a concurrent test fails with `Database busy` after
+  `:busy_timeout`.
 (id: `ecto-sandbox`; severity: important; source: `Ecto.Adapters.SQL.Sandbox`; `Ecto.Adapters.SQLite3` — "Async Sandbox testing")
 
 ## One Repo on SQLite and Postgres

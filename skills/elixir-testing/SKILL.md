@@ -35,7 +35,8 @@ generator omits it, and ExUnit defaults to `false`. A module is
 a process or ETS table registered under a fixed name, the working
 directory, files at fixed paths, or Mox in global mode. Files go under
 `@tag :tmp_dir`, which gives each test its own directory and keeps the
-module async.
+module async. Sandbox case templates on SQLite are the exception:
+see `ecto-sandbox` in elixir-ecto.
 (id: `test-async`; severity: important; source: ExUnit.Case — "use ExUnit.Case" `:async` option, "Tmp Dir")
 
 ## Setup and context

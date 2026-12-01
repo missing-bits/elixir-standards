@@ -5,8 +5,8 @@ Part of the `elixir-ecto` skill. Cite rules in review findings as
 
 - The Repo takes `adapter: Application.compile_env(:app, [__MODULE__, :adapter], default)`.
   Each adapter builds into its own `MIX_BUILD_PATH` (or `--force`): a
-  stale build refuses to boot with a compile-time/runtime mismatch. CI
-  runs migrations and the suite once per adapter.
+  stale build refuses to boot with a compile-time/runtime mismatch.
+  Migrations and the suite run once per adapter before a merge.
 (id: `ecto-adapter-compile-time`; severity: important; source: Elixir `Application` — "compile_env/3")
 - Shared code and migrations use only what both support: no `modify`
   (SQLite raises `ALTER COLUMN not supported`; add, copy, drop instead);
