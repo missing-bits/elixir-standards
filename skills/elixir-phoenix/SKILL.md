@@ -17,7 +17,8 @@ configuration to elixir-project-layout.
 
 - The web layer (`*Web` modules) calls only the public functions of a
   context. It never calls `Repo`, builds an `Ecto.Query`, or reaches
-  into another context's schemas to change them.
+  into another context's schemas to change them. One exception: a
+  health-check endpoint may probe the `Repo` directly.
 - A context never references `Plug.Conn`, `*Web` modules, or
   params-shaped maps beyond its changeset input. It returns
   `{:ok, value}` / `{:error, changeset | atom}`, and the controller
@@ -76,11 +77,13 @@ Sub-rules:
 
 ## Generator scaffolding
 
-Delete what the generator emitted and the project does not use:
-components styled for a CSS framework the project lacks, the
+Delete generator output written for a stack the project does not
+have: components styled for a CSS framework the project lacks, the
 `live_view`/`channel` helpers in the `*Web` module of an app without
 LiveView or channels. Scaffolding that is reachable but broken (a
 flash component styled for another framework) is rewritten, not kept.
+Other unused generated code (a telemetry metric, a layout attribute)
+is not a finding under this rule.
 (id: `phx-unused-scaffolding`; severity: minor; source: this standard)
 
 Sub-rules:
