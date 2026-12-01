@@ -35,7 +35,7 @@ to elixir-phoenix.
     time. The release omits it, and the first call crashes in production
     (id: `layout-dev-deps.runtime-lib`; severity: critical; kind: defect)
 - `mix.lock` is committed and changes in the same commit as the
-  `mix.exs` change that caused it. CI runs `mix deps.get --check-locked`
+  `mix.exs` change that caused it. The gate runs `mix deps.get --check-locked`
   and `mix deps.unlock --check-unused`; both fail on a lock that does
   not match `mix.exs`.
   (id: `layout-lockfile`; severity: important; source: `mix deps.get`, `mix deps.unlock`; committing the lock is this standard)
@@ -52,10 +52,12 @@ running Elixir. The pinned OTP is also the ERTS a release ships.
 
 - `mix.exs` keeps the `precommit` alias the Phoenix generator emits:
   `compile --warnings-as-errors`, `deps.unlock --unused`, `format`,
-  `test`, with `preferred_envs: [precommit: :test]` in `cli/0`. Add
-  `credo --strict` when the project has Credo. CI runs the checking
-  forms (`deps.unlock --check-unused`, `format --check-formatted`); an
-  alias built from those is fine too.
+  `test`, with `preferred_envs: [precommit: :test]` in `cli/0`, plus
+  `credo --strict`. The checking forms (`deps.unlock --check-unused`,
+  `format --check-formatted`) are fine too. This alias is "the gate"
+  other rules name; CI runs it when the project has CI, and a project
+  without CI is not a finding. A missing Credo is one finding, under
+  `style-credo`, not a second one here.
   (id: `layout-precommit`; severity: minor; source: Phoenix changelog 1.8.0 — "[phx.new] Add `mix precommit` alias"; `Mix.Project` — "CLI configuration")
 
 ## Configuration
