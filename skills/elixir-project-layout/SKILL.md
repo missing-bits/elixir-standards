@@ -18,7 +18,10 @@ to elixir-phoenix.
   The compiler does not check it, so review does.
   (id: `layout-module-path`; severity: minor; source: Elixir docs — "Naming conventions")
 - Dependencies between modules, and between Mix projects, point one way.
-  An xref cycle (`mix xref graph --format cycles`) is a boundary bug.
+  A compile-time cycle
+  (`mix xref graph --format cycles --label compile-connected`) is a
+  boundary bug. Runtime cycles are not counted: `Phoenix.VerifiedRoutes`
+  creates one in every Phoenix app.
   (id: `layout-dep-direction`; severity: important; source: `mix xref`; the one-way rule is this standard)
 
 ## Dependencies
@@ -47,12 +50,13 @@ running Elixir. The pinned OTP is also the ERTS a release ships.
 
 ## Quality gate
 
-- `mix.exs` defines one alias, `precommit`, that developers and CI both
-  run: `compile --warnings-as-errors`, `deps.unlock --check-unused`,
-  `format --check-formatted`, `credo --strict`, `test`. `cli/0` sets
-  `preferred_envs: [precommit: :test]`, so the alias runs in the test
-  environment.
-  (id: `layout-precommit`; severity: minor; source: `Mix.Project` — "CLI configuration"; the single gate is this standard)
+- `mix.exs` keeps the `precommit` alias the Phoenix generator emits:
+  `compile --warnings-as-errors`, `deps.unlock --unused`, `format`,
+  `test`, with `preferred_envs: [precommit: :test]` in `cli/0`. Add
+  `credo --strict` when the project has Credo. CI runs the checking
+  forms (`deps.unlock --check-unused`, `format --check-formatted`); an
+  alias built from those is fine too.
+  (id: `layout-precommit`; severity: minor; source: Phoenix changelog 1.8.0 — "[phx.new] Add `mix precommit` alias"; `Mix.Project` — "CLI configuration")
 
 ## Configuration
 
@@ -69,8 +73,10 @@ running Elixir. The pinned OTP is also the ERTS a release ships.
     (id: `layout-config-split.mix-in-runtime`; severity: critical; kind: defect)
 - Secrets (keys, passwords, database URLs) are read only in
   `runtime.exs`, with `System.fetch_env!/1`. A secret read in a
-  build-time file is written into the release's `sys.config`, and it
-  ships with the artifact.
+  build-time file a release evaluates (`config.exs`, `prod.exs`) is
+  written into the release's `sys.config` and ships with the artifact.
+  Local credentials in `dev.exs` and `test.exs`, as the Phoenix
+  generator writes them, are not secrets.
   (id: `layout-runtime-secrets`; severity: critical; kind: defect; source: `Mix.Tasks.Release` — "Build-time configuration")
   Sub-rule: `runtime.exs` checks a secret only for presence, not for
   length, so a bad deploy fails on the first request instead of at boot
