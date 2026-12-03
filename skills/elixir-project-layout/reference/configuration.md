@@ -40,10 +40,13 @@ Part of the `elixir-project-layout` skill. Cite rules in review findings as
     rebinding reaches the app from a browser. Endpoint plugs do not
     cover sockets; those keep `check_origin` on.
   - Erlang distribution, which a release starts by default, on loopback
-    too: `-kernel inet_dist_use_interface {127,0,0,1}` in `vm.args`, and
-    `ERL_EPMD_ADDRESS=127.0.0.1` for epmd. Without a Windows service,
-    `RELEASE_DISTRIBUTION=none` turns it off; with one it cannot, as
-    `install` refuses `none` (`layout-release-windows`).
+    too: `-kernel inet_dist_use_interface {127,0,0,1}` in
+    `rel/vm.args.eex`, `ERL_EPMD_ADDRESS=127.0.0.1` for epmd, and
+    `RELEASE_NODE=<name>@localhost`, without which `stop` and `rpc` fail
+    with `noconnection`. `RELEASE_DISTRIBUTION=none` turns distribution
+    off instead, except for a Windows service: `install` refuses it.
+    There, set `RELEASE_NODE` before `install` and add the epmd address
+    to the service entry (`layout-release-windows`).
   (id: `layout-runtime-bind-address`; severity: important; source: `Phoenix.Endpoint` — ":check_origin"; `Mix.Tasks.Release` — "Environment variables"; Erlang `kernel` — "inet_dist_use_interface"; the loopback requirement is this standard)
 - Read configuration at run time with `Application.fetch_env!/2` or
   `get_env/3`, inside functions. Use `Application.compile_env/3` only

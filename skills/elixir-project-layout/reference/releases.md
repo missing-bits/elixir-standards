@@ -21,9 +21,13 @@ Part of the `elixir-project-layout` skill. Cite rules in review findings as
     `erts-<vsn>\bin\erlsrv.exe`.
   - The service starts the VM without `env.bat`, and the service entry
     stores only the `RELEASE_*` variables. Variables that `runtime.exs`
-    reads come from the service's own environment. Re-run `install`
-    after a `RELEASE_*` value changes.
-  (id: `layout-release-windows`; severity: important; source: `Mix.Tasks.Release` — "Services mode (Windows)", "vm.args and env.sh (env.bat)"; service environment read from the generated `bin/<name>.bat`)
+    reads come from the service's own environment:
+    `erlsrv.exe set <service> -env NAME=value`. `erlsrv.exe list
+    <service>` prints them, secrets included. Re-run `install` after a
+    `RELEASE_*` value changes.
+  - The service ignores `RELEASE_VM_ARGS` and reads the release's own
+    `vm.args`, so VM options go in `rel/vm.args.eex`.
+  (id: `layout-release-windows`; severity: important; source: `Mix.Tasks.Release` — "Services mode (Windows)", "vm.args and env.sh (env.bat)"; service environment checked on Windows 11 with OTP 29)
 - A custom release command is a function run with
   `bin/<name> eval "MyApp.Release.task()"`. `eval` loads the
   application without starting it, so the function starts what it needs
