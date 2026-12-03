@@ -32,6 +32,19 @@ Part of the `elixir-project-layout` skill. Cite rules in review findings as
   `Config.Reader.read!("config/runtime.exs", env: :prod)` in an
   `async: false` test that sets and restores the variables.
   (id: `layout-runtime-required-env`; severity: critical; kind: defect; source: `System` — "fetch_env!/1"; the refusal at boot is this standard)
+- An app meant only for the machine it runs on binds its endpoint to
+  loopback (`ip: {127, 0, 0, 1}`); the generated `runtime.exs` binds
+  all interfaces. A server, or a container behind a published port, is
+  outside this rule. Loopback also needs:
+  - a check of the request's Host against the expected names, or DNS
+    rebinding reaches the app from a browser. Endpoint plugs do not
+    cover sockets; those keep `check_origin` on.
+  - Erlang distribution, which a release starts by default, on loopback
+    too: `-kernel inet_dist_use_interface {127,0,0,1}` in `vm.args`, and
+    `ERL_EPMD_ADDRESS=127.0.0.1` for epmd. Without a Windows service,
+    `RELEASE_DISTRIBUTION=none` turns it off; with one it cannot, as
+    `install` refuses `none` (`layout-release-windows`).
+  (id: `layout-runtime-bind-address`; severity: important; source: `Phoenix.Endpoint` — ":check_origin"; `Mix.Tasks.Release` — "Environment variables"; Erlang `kernel` — "inet_dist_use_interface"; the loopback requirement is this standard)
 - Read configuration at run time with `Application.fetch_env!/2` or
   `get_env/3`, inside functions. Use `Application.compile_env/3` only
   when the value must shape compilation. A release compares each

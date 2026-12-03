@@ -59,16 +59,16 @@ Sub-rules:
   interpolated) is matched for its shape in the action head:
   `%{"email" => email}) when is_binary(email)`. Phoenix answers a failed
   head match with 400. Unchecked, `email[]=x` reaches a string function
-  as a list and the response is a 500.
+  as a list and the response is a 500. A map param is guarded with
+  `is_non_struct_map/1` (Elixir 1.17+): an uploaded file arrives as a
+  `Plug.Upload` struct, which `is_map/1` accepts.
 (id: `phx-param-shape`; severity: minor; source: `Phoenix.ActionClauseError`)
-- An action that needs no login and sends mail per request (a login
-  link, a password reset) is throttled per recipient. Unthrottled,
-  anyone floods a mailbox and spends the sender's quota and reputation.
-(id: `phx-unthrottled-mail`; severity: important; source: this standard)
-- Such an action answers the same whether or not the account exists,
-  timing included: mail sent inside the request only for a known
-  address tells which addresses have accounts.
-(id: `phx-account-enumeration`; severity: important; source: this standard)
+
+## Public account actions
+
+Log-in, log-in links and password resets. Rules `phx-unthrottled-login`,
+`phx-unthrottled-mail`, `phx-account-enumeration`:
+[reference/public-actions.md](reference/public-actions.md).
 
 ## htmx requests
 

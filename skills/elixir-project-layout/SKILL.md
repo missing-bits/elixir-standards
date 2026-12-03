@@ -67,7 +67,8 @@ The pinned OTP is also the ERTS a release ships. Other tools in
 
 Build-time vs runtime config files, secrets, `compile_env`. Rules
 `layout-config-split`, `layout-runtime-secrets`,
-`layout-runtime-required-env`, `layout-compile-env` and their sub-rules:
+`layout-runtime-required-env`, `layout-runtime-bind-address`,
+`layout-compile-env` and their sub-rules:
 [reference/configuration.md](reference/configuration.md).
 
 ## Releases
