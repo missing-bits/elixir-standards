@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.1.0 — 2026-12-03
 
 - Area skills: elixir-code-style, elixir-project-layout, elixir-otp,
   elixir-testing, elixir-ecto and elixir-phoenix.
