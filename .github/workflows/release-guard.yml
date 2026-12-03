@@ -1,0 +1,14 @@
+name: release-guard
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  release-guard:
+    uses: missing-bits/claude-plugins/.github/workflows/release-guard.yml@master
+    with:
+      plugins: ./
