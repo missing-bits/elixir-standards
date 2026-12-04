@@ -55,7 +55,7 @@ bind: a caller never regrades a rule.
    location with two distinct violations yields two findings. Critical findings carry the rule's kind
    inline (`…, kind: defect|hardening`); the Summary headline breaks
    critical counts down by kind. The Run scope is given by the caller
-   and never self-extended: within it, a Elixir-domain concern no
+   and never self-extended: within it, an Elixir-domain concern no
    rule covers is a counted `rule: none` finding (cascade above);
    files outside the domain (Run scope section) stay Summary
    out-of-scope notes.
