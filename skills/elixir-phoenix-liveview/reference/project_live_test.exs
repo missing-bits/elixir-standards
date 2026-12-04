@@ -3,6 +3,7 @@
 # Assumed code: log_in/2 puts the user's token into the test session;
 # MyApp.Factory builds records, as in elixir-testing.
 defmodule MyAppWeb.ProjectLiveTest do
+  # async: true is for Postgres; on SQLite drop it (rule ecto-sandbox).
   use MyAppWeb.ConnCase, async: true
 
   import Phoenix.LiveViewTest
