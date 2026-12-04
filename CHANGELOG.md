@@ -2,6 +2,12 @@
 
 Released versions of this plugin, newest first.
 
+## Unreleased
+
+- elixir-code-review: grammar fix ("an Elixir-domain concern").
+- elixir-phoenix-liveview: the LiveView test example notes that
+  `async: true` holds on Postgres only (rule `ecto-sandbox`).
+
 ## 0.1.0 — 2026-12-03
 
 - Area skills: elixir-code-style, elixir-project-layout, elixir-otp,
